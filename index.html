@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Сліпачок-сліпак</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Layout: одна картка на весь екран телефона — фото зверху, факт посередині, кнопки внизу під великим пальцем */
+:root{
+  --bg:#dcc3a0; --card:#fffaf2; --ink:#3b2a1c; --soft:#6b5442;
+  --grass:#6aa84f; --grass-dark:#3f7a2e; --chip:#e9d8bf;
+  --f-display:"Comfortaa","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1610; --card:#3a2d22; --ink:#f3e6d4; --soft:#cdb79c; --grass:#5c9a45; --grass-dark:#8fd17a; --chip:#2c2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1610; --card:#3a2d22; --ink:#f3e6d4; --soft:#cdb79c; --grass:#5c9a45; --grass-dark:#8fd17a; --chip:#2c2219; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);
+  padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{max-width:460px;margin:0 auto;background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 8px 28px rgba(0,0,0,.14)}
+.photo{position:relative;aspect-ratio:4/3;background:var(--chip)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:12px;top:12px;background:var(--card);color:var(--ink);font-weight:800;font-size:.95rem;padding:.35rem .8rem;border-radius:999px;font-variant-numeric:tabular-nums}
+.body{padding:1.3rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.who{font-weight:800;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grass-dark);margin:0}
+h1{font-family:var(--f-display);font-size:1.75rem;line-height:1.2;margin:0;text-wrap:balance}
+.text{font-size:1.25rem;line-height:1.5;margin:0}
+.btns{display:grid;gap:.6rem;margin-top:.6rem}
+button{font:inherit;font-weight:800;font-size:1.25rem;border:0;border-radius:18px;padding:1rem;cursor:pointer;background:var(--grass);color:#fff;min-height:58px}
+button:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.more{display:block;text-align:center;font-weight:800;font-size:1.05rem;color:var(--ink);padding:.7rem;border-radius:18px;border:3px solid var(--chip);text-decoration:none}
+.credit{max-width:460px;margin:.8rem auto 0;text-align:center;font-size:.75rem;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+  .card.pop{animation:pop .35s ease-out}
+  @keyframes pop{from{transform:scale(.96)}to{transform:none}}
+}
+</style>
+
+<main class="card" id="card">
+  <div class="photo">
+    <img id="img" src="foto/zuby.jpg" alt="Сліпак показує великі передні зуби">
+    <span class="badge" id="num">Факт 2 з 15</span>
+  </div>
+  <div class="body">
+    <p class="who">Сліпачок розповідає</p>
+    <h1 id="title">Копаю зубами</h1>
+    <p class="text" id="text">Кріт риє землю лапами, а я — великими передніми зубами. Уяви, що копаєш город зубами!</p>
+    <div class="btns">
+      <button type="button" id="next">Ще один факт!</button>
+      <a class="more" href="vse.html">Усі факти про сліпака</a>
+    </div>
+  </div>
+</main>
+<p class="credit" id="credit">Фото: Wikimedia Commons</p>
+
+<script>
+const P = {
+  zuby:   ["foto/zuby.jpg",   "Сліпак показує великі передні зуби", "Kudinov, CC BY-SA 3.0"],
+  blizko: ["foto/blizko.jpg", "Сліпак пісочного кольору з пласким носом", "Vivan755, CC BY-SA 3.0"],
+  trava:  ["foto/v-trave.jpg","Сірий пухнастий сліпак у траві", "Saiga20K, CC BY-SA 3.0"],
+  gorky:  ["foto/holmiki.jpg","Ланцюжок земляних купок на лузі", "Roman, CC BY 4.0"],
+  pisok:  ["foto/pesok.jpg",  "Піщані горбики в траві", "Valerii Darmostuk, CC BY 4.0"],
+  moneta: ["foto/moneta.jpg", "Монета України зі сліпаком піщаним", "НБУ, суспільне надбання"]
+};
+const F = [
+  ["Мої очі сховані", "Мої оченята сховані під шкірою. Я нічого не бачу, але відчуваю, коли світло, а коли темно.", "blizko"],
+  ["Копаю зубами", "Кріт риє землю лапами, а я — великими передніми зубами. Уяви, що копаєш город зубами!", "zuby"],
+  ["Земля не лізе в рот", "Мої губи закриваються позаду зубів. Зуби копають, а рот залишається закритим.", "zuby"],
+  ["Зуби ростуть завжди", "Мої зуби ростуть усе життя. Тому вони не стираються, хоч я копаю щодня.", "zuby"],
+  ["Голова-бульдозер", "Мій ніс плаский і міцний, як лопата. Ним я утрамбовую стіни тунелю.", "blizko"],
+  ["Розмовляю стуком", "Під землею кричати марно. Я стукаю головою об стелю: тук-тук! Сусіди відчувають і розуміють: «Тут зайнято!»", "trava"],
+  ["У мене є компас", "Я відчуваю магнітне поле Землі, як стрілка компаса. Тому не гублюся в темряві.", "trava"],
+  ["Мій дім — ціле місто", "У моїй норі є спальня, комори для їжі й навіть туалет. Ходи бувають завдовжки сотні метрів!", "gorky"],
+  ["Я вегетаріанець", "Я їм корінці, бульби й цибулини. Іноді тягну рослину за корінь просто під землю!", "trava"],
+  ["Запаси на зиму", "Узимку я не сплю. Тому восени збираю в комори кілька кілограмів корінців.", "trava"],
+  ["Мої гірки", "Зайву землю я виштовхую нагору. Бачиш у полі ланцюжок купок? Тут копав я!", "gorky"],
+  ["Люблю жити сам", "Кожен сліпак живе у своєму домі. Гостей я не люблю — навіть інших сліпаків.", "pisok"],
+  ["Довгожитель", "Мишка живе 2–3 роки, а сліпак — до 20 років! І я майже ніколи не хворію.", "blizko"],
+  ["Мало повітря? Не біда!", "Під землею мало кисню. Але я можу спокійно дихати там, де інша тваринка втомилася б.", "pisok"],
+  ["Мене треба берегти", "Сліпак піщаний живе лише на півдні України. Він у Червоній книзі, і про нього навіть випустили монету!", "moneta"]
+];
+const $ = id => document.getElementById(id);
+let cur = -1, seen = [];
+function show(i){
+  cur = i; const [t, x, p] = F[i], ph = P[p];
+  $("img").src = ph[0]; $("img").alt = ph[1];
+  $("num").textContent = `Факт ${i+1} з ${F.length}`;
+  $("title").textContent = t; $("text").textContent = x;
+  $("credit").textContent = "Фото: " + ph[2] + ", Wikimedia Commons";
+  const c = $("card"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+}
+function random(){
+  if (seen.length >= F.length) seen = [cur];
+  let i; do { i = Math.floor(Math.random() * F.length); } while (seen.includes(i));
+  seen.push(i); show(i);
+}
+$("next").onclick = () => { random(); window.scrollTo({top:0, behavior:"smooth"}); };
+random();
+</script>
+
+</body></html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сліпачок-сліпак</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+html{color-scheme:light}body{margin:0}
+
+/* Layout: разрез земли — сверху небо и трава, ниже слои почвы; факты — «норки» вдоль тоннеля */
+:root{
+  --sky:#cfe8f3; --grass:#6aa84f; --grass-dark:#3f7a2e;
+  --soil-1:#e9d8bf; --soil-2:#dcc3a0; --soil-3:#c9a77e;
+  --ink:#3b2a1c; --ink-soft:#6b5442; --card:#fffaf2; --pink:#e88a8a; --tooth:#f2c94c;
+  --line:rgba(59,42,28,.18); --ok:#3f7a2e; --no:#b8473f;
+  --f-display:"Comfortaa","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sky:#1d2a3d; --grass:#4f8a3a; --grass-dark:#36652a;
+  --soil-1:#2c2219; --soil-2:#251c14; --soil-3:#1d1610;
+  --ink:#f3e6d4; --ink-soft:#cdb79c; --card:#3a2d22; --pink:#f0a0a0; --tooth:#f2c94c;
+  --line:rgba(243,230,212,.16); --ok:#8fd17a; --no:#f08a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky:#1d2a3d; --grass:#4f8a3a; --grass-dark:#36652a;
+  --soil-1:#2c2219; --soil-2:#251c14; --soil-3:#1d1610;
+  --ink:#f3e6d4; --ink-soft:#cdb79c; --card:#3a2d22; --pink:#f0a0a0; --tooth:#f2c94c;
+  --line:rgba(243,230,212,.16); --ok:#8fd17a; --no:#f08a80; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--soil-1);color:var(--ink);font-family:var(--f-body);font-size:1.15rem;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+
+/* Небо и трава */
+.hero{background:var(--sky);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-block:0 3.5rem}
+.hello{font-weight:800;color:var(--grass-dark);font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);margin:.3rem 0 1rem}
+.hero p.lead{font-size:1.3rem;max-width:32ch}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:50% 50% 46% 54% / 55% 52% 48% 45%;border:6px solid var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18);aspect-ratio:1/1;object-fit:cover;width:100%}
+.bubble{position:absolute;left:-6%;bottom:6%;background:var(--card);color:var(--ink);padding:.6rem .9rem;border-radius:18px;font-weight:800;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:15ch}
+.grass{height:34px;background:
+  radial-gradient(circle at 10px 0,transparent 12px,var(--grass) 13px) 0 0/20px 34px repeat-x;position:relative}
+.grass::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--grass-dark)}
+
+/* Слои почвы */
+.layer{padding-block:3rem}
+.layer.l2{background:var(--soil-2)}
+.layer.l3{background:var(--soil-3)}
+.depth{font-weight:800;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.depth::before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor}
+.layer h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:1.5rem}
+
+/* Паспорт */
+.passport{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.passport div{background:var(--card);border-radius:20px;padding:1rem 1.1rem}
+.passport b{display:block;font-family:var(--f-display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.passport span{color:var(--ink-soft);font-size:1rem}
+
+/* Факты-норки */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.fact{background:var(--card);border-radius:28px 28px 28px 8px;padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;min-width:0}
+.fact .num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--soil-3);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.4rem;color:var(--ink)}
+.layer.l3 .fact .num{background:var(--soil-1)}
+.fact h3{font-size:1.25rem;margin-bottom:.4rem}
+.fact p{color:var(--ink)}
+.fact .wow{display:inline-block;margin-top:.6rem;font-weight:800;color:var(--grass-dark)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fact .wow{color:var(--ok)}}
+:root[data-theme="dark"] .fact .wow{color:var(--ok)}
+
+/* Фото */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.75rem}
+.photos figure{margin:0;background:var(--card);border-radius:22px;padding:.6rem;min-width:0}
+.photos img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.photos figcaption{padding:.55rem .3rem .2rem;font-size:1rem;color:var(--ink-soft)}
+.photos.two{grid-template-columns:repeat(2,1fr)}
+
+/* Сравнение с кротом */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.vs > div{background:var(--card);border-radius:22px;padding:1.3rem 1.4rem}
+.vs h3{font-size:1.3rem;margin-bottom:.7rem}
+.vs ul{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+
+/* Викторина */
+.quiz{display:grid;gap:1rem}
+.q{background:var(--card);border-radius:22px;padding:1.2rem 1.4rem}
+.q p.text{font-weight:800;font-size:1.2rem;margin-bottom:.8rem}
+.q .btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.q button{font:inherit;font-weight:800;font-size:1.05rem;border:3px solid var(--line);background:transparent;color:var(--ink);padding:.5rem 1.2rem;border-radius:999px;cursor:pointer}
+.q button:hover{border-color:var(--ink-soft)}
+.q button:focus-visible{outline:3px solid var(--grass);outline-offset:2px}
+.q button.right{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.q button.wrong{background:var(--no);border-color:var(--no);color:var(--card)}
+.q .answer{margin-top:.8rem;color:var(--ink-soft)}
+.score{font-family:var(--f-display);font-size:1.3rem;font-weight:700;margin-top:.5rem}
+
+.coin{display:flex;gap:1.25rem;align-items:center;background:var(--card);border-radius:22px;padding:1.2rem 1.4rem;margin-top:1.5rem}
+.coin img{width:110px;height:110px;border-radius:50%;flex:0 0 auto}
+.coin div{min-width:0}
+
+footer{background:var(--soil-3);padding-block:2rem;font-size:.85rem;color:var(--ink-soft)}
+footer .wrap{display:grid;gap:.4rem}
+footer a{color:inherit}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero figure{max-width:340px;margin:0 auto}
+  .bubble{left:0}
+  .passport{grid-template-columns:repeat(2,1fr)}
+  .facts,.vs,.photos,.photos.two{grid-template-columns:1fr}
+  .coin{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero figure img{animation:peek 1.2s ease-out both}
+  @keyframes peek{from{transform:translateY(18px)}to{transform:none}}
+}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hello"><a href="index.html" style="color:inherit">← Випадковий факт</a> · Привіт, юний досліднику!</p>
+      <h1>Я — Сліпачок, сліпак!</h1>
+      <p class="lead">Я живу під землею, копаю довгі тунелі й майже ніколи не виходжу нагору. Давай я розповім тобі про себе найцікавіше!</p>
+    </div>
+    <figure>
+      <img src="foto/zuby.jpg" alt="Сліпак дивиться просто в камеру й показує великі жовті зуби">
+      <span class="bubble">Усміхаюся! Це мої зуби-лопати</span>
+    </figure>
+  </div>
+  <div class="grass" aria-hidden="true"></div>
+</header>
+
+<section class="layer">
+  <div class="wrap">
+    <p class="depth">Трохи під травою</p>
+    <h2>Хто такий сліпак?</h2>
+    <p style="max-width:62ch;margin-bottom:1.5rem">Сліпак — це маленька тваринка-гризун. Він родич мишок і хом'ячків, а зовсім не крота. Ласкаво його звуть <b>сліпачок</b>. Сліпаки живуть у степах і на полях, зокрема в Україні.</p>
+    <div class="passport">
+      <div><b>20–30 см</b><span>довжина — як шкільна лінійка</span></div>
+      <div><b>~700 г</b><span>вага — майже як пакет молока</span></div>
+      <div><b>0 очей</b><span>ззовні їх зовсім не видно</span></div>
+      <div><b>до 20 років</b><span>живуть у науковців</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer l2">
+  <div class="wrap">
+    <p class="depth">Глибше, у тунелі</p>
+    <h2>Дивовижні факти</h2>
+    <div class="facts">
+      <article class="fact"><span class="num">1</span><div>
+        <h3>Очі сховані під шкірою</h3>
+        <p>У сліпака є крихітні оченята, але вони сховані під шкуркою. Бачити картинки він не може. Зате він відчуває, світло навколо чи темно, і знає, коли день, а коли ніч.</p>
+      </div></article>
+      <article class="fact"><span class="num">2</span><div>
+        <h3>Копає зубами, а не лапами</h3>
+        <p>Кріт риє землю лапами, а сліпак — своїми великими передніми зубами! Вони ростуть усе життя, тому ніколи не стираються до кінця.</p>
+        <span class="wow">Уяви: копати город зубами!</span>
+      </div></article>
+      <article class="fact"><span class="num">3</span><div>
+        <h3>Рот закривається за зубами</h3>
+        <p>Губи сліпака змикаються позаду зубів. Зуби ззовні копають, а рот залишається закритим. Так земля не потрапляє йому в рот.</p>
+      </div></article>
+      <article class="fact"><span class="num">4</span><div>
+        <h3>Голова-бульдозер</h3>
+        <p>Ніс у сліпака плаский і міцний, як лопата. Ним він утрамбовує стінки тунелю й виштовхує зайву землю нагору.</p>
+      </div></article>
+      <article class="fact"><span class="num">5</span><div>
+        <h3>Розмовляє стуком</h3>
+        <p>Під землею кричати марно. Тому сліпаки стукають головою об стелю тунелю: тук-тук-тук! Сусіди відчувають, як тремтить земля, і розуміють: «Тут зайнято!»</p>
+      </div></article>
+      <article class="fact"><span class="num">6</span><div>
+        <h3>Вбудований компас</h3>
+        <p>Науковці з'ясували, що сліпаки відчувають магнітне поле Землі, як стрілка компаса. Тому вони не губляться в темряві у своїх довгих ходах.</p>
+      </div></article>
+    </div>
+    <div class="photos two">
+      <figure><img src="foto/blizko.jpg" alt="Сліпак пісочного кольору з пласким носом сидить на землі"><figcaption>Бачиш? Очей немає, а ніс — як лопатка.</figcaption></figure>
+      <figure><img src="foto/v-trave.jpg" alt="Сірий пухнастий сліпак у сухій траві біля входу в нору"><figcaption>Сліпак виліз із нори в траву.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer l3">
+  <div class="wrap">
+    <p class="depth">Найглибше, у коморі</p>
+    <h2>Як живе сліпак</h2>
+    <div class="facts">
+      <article class="fact"><span class="num">7</span><div>
+        <h3>Підземний дім із кімнатами</h3>
+        <p>Його нора — ціле місто. Там є спальня з м'якою підстилкою, комори для їжі й навіть окремий туалет. Усі ходи разом бувають завдовжки сотні метрів!</p>
+      </div></article>
+      <article class="fact"><span class="num">8</span><div>
+        <h3>Їсть корінці</h3>
+        <p>Сліпак — вегетаріанець. Він гризе корені, цибулини й бульби рослин. Іноді затягує рослину за корінь просто під землю, як у мультику!</p>
+      </div></article>
+      <article class="fact"><span class="num">9</span><div>
+        <h3>Робить запаси на зиму</h3>
+        <p>Сліпак не спить усю зиму. Тому восени він заповнює комори їжею. В одній коморі буває кілька кілограмів корінців.</p>
+      </div></article>
+      <article class="fact"><span class="num">10</span><div>
+        <h3>Земляні гірки</h3>
+        <p>Землю з тунелів сліпак виштовхує нагору. Так у полі з'являються цілі ланцюжки земляних купок. За ними можна дізнатися, де він прокладав шлях.</p>
+        <span class="wow">Побачиш гірки в степу — це може бути він!</span>
+      </div></article>
+      <article class="fact"><span class="num">11</span><div>
+        <h3>Любить жити сам</h3>
+        <p>Кожен сліпак живе у своєму домі й не любить гостей. Зустрічаються вони, лише коли хочуть мати малят.</p>
+      </div></article>
+      <article class="fact"><span class="num">12</span><div>
+        <h3>Суперздоров'я</h3>
+        <p>Мишка живе 2–3 роки, а сліпак у науковців — до 20 років! Він дуже рідко хворіє. Науковці вивчають сліпаків, щоб навчитися краще лікувати людей.</p>
+      </div></article>
+    </div>
+    <div class="photos">
+      <figure><img src="foto/holmiki.jpg" alt="Ланцюжок земляних купок на зеленому лузі"><figcaption>Ланцюжок гірок у степу: тут копав сліпак.</figcaption></figure>
+      <figure><img src="foto/pesok.jpg" alt="Піщані горбики в траві"><figcaption>Це гірки сліпака піщаного.</figcaption></figure>
+      <figure><img src="foto/zuby.jpg" alt="Сліпак показує передні зуби"><figcaption>Ось цими зубами він і копає.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer l2">
+  <div class="wrap">
+    <p class="depth">Не переплутай</p>
+    <h2>Сліпак чи кріт?</h2>
+    <div class="vs">
+      <div><h3>Сліпак</h3><ul>
+        <li>Гризун, родич мишок</li>
+        <li>Копає зубами</li>
+        <li>Їсть корені й бульби</li>
+        <li>Хвоста майже немає, вушок не видно</li>
+      </ul></div>
+      <div><h3>Кріт</h3><ul>
+        <li>Родич їжаків</li>
+        <li>Копає широкими лапами</li>
+        <li>Їсть черв'яків і жучків</li>
+        <li>Має маленький хвостик</li>
+      </ul></div>
+    </div>
+    <div class="coin">
+      <img src="foto/moneta.jpg" alt="Срібна монета України із зображенням сліпака піщаного">
+      <div><h3 style="font-size:1.25rem;margin-bottom:.4rem">Сліпака треба берегти</h3>
+      <p>Сліпак піщаний живе лише на півдні України, і його залишилося мало. Він занесений до Червоної книги. В Україні навіть випустили монету з його портретом!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="layer">
+  <div class="wrap">
+    <p class="depth">Перевір себе</p>
+    <h2>Вікторина: правда чи ні?</h2>
+    <div class="quiz" id="quiz"></div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Фотографії з Wikimedia Commons: Kudinov (CC BY-SA 3.0), Vivan755 (CC BY-SA 3.0), Saiga20K (CC BY-SA 3.0), Roman (CC BY 4.0), Valerii Darmostuk (CC BY 4.0). Монета — Національний банк України (суспільне надбання).</p>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {t:"Сліпак копає землю лапами, як кріт.", a:false, e:"Ні! Сліпак копає зубами."},
+  {t:"У сліпака очі сховані під шкірою.", a:true, e:"Правда! Тому він нічого не бачить, але відчуває світло."},
+  {t:"Сліпак їсть черв'яків.", a:false, e:"Ні! Він їсть корінці, цибулини й бульби."},
+  {t:"Сліпаки «розмовляють» стуком голови.", a:true, e:"Правда! Тук-тук об стелю тунелю."},
+  {t:"Узимку сліпак спить і нічого не їсть.", a:false, e:"Ні! Він не спить узимку та їсть свої запаси."}
+];
+const quiz = document.getElementById('quiz'), score = document.getElementById('score');
+let answered = 0, right = 0;
+questions.forEach((q, i) => {
+  const box = document.createElement('div'); box.className = 'q';
+  box.innerHTML = `<p class="text">${i+1}. ${q.t}</p><div class="btns"><button type="button" id="q${i}y">Правда</button><button type="button" id="q${i}n">Неправда</button></div><p class="answer" hidden></p>`;
+  const [yes, no] = box.querySelectorAll('button'), ans = box.querySelector('.answer');
+  const pick = (val, btn) => {
+    if (box.dataset.done) return; box.dataset.done = 1; answered++;
+    const ok = val === q.a; if (ok) right++;
+    btn.classList.add(ok ? 'right' : 'wrong');
+    if (!ok) (q.a ? yes : no).classList.add('right');
+    ans.textContent = (ok ? 'Молодець! ' : 'Ой! ') + q.e; ans.hidden = false;
+    if (answered === questions.length) score.textContent = `Твій результат: ${right} з ${questions.length}! ` + (right === questions.length ? 'Ти справжній знавець сліпаків!' : 'Прочитай факти ще раз і спробуй знову!');
+  };
+  yes.onclick = () => pick(true, yes); no.onclick = () => pick(false, no);
+  quiz.appendChild(box);
+});
+</script>
+
+</body>
+</html>
